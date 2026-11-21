@@ -2,20 +2,13 @@
 
 import { useEffect, useState } from "react";
 import { useTabActive } from "@/components/CompanyTabs";
-import type { Execution, ExecutionArea } from "@/lib/executions";
+import {
+  ESTADO_DESCONOCIDO_CLASS,
+  ESTADOS,
+  type Execution,
+  type ExecutionArea,
+} from "@/lib/executions";
 import { isN8nConfigError, N8N_CONFIG_ERROR_MESSAGE } from "@/lib/n8n-errors";
-
-const ESTADOS: Record<string, { label: string; className: string }> = {
-  en_proceso: { label: "En proceso", className: "border-tk-tertiary/40 bg-tk-tertiary/15 text-sky-200" },
-  ok: { label: "OK", className: "border-emerald-400/30 bg-emerald-400/10 text-emerald-200" },
-  ok_con_alertas: {
-    label: "OK con alertas",
-    className: "border-amber-400/30 bg-amber-400/10 text-amber-200",
-  },
-  bloqueado: { label: "Bloqueado", className: "border-red-400/30 bg-red-400/10 text-red-200" },
-  error: { label: "Error", className: "border-red-400/30 bg-red-400/10 text-red-200" },
-  sin_respuesta: { label: "Sin respuesta", className: "border-white/10 bg-white/5 text-tk-medium" },
-};
 
 const dateFormat = new Intl.DateTimeFormat("es-PE", {
   dateStyle: "short",
@@ -193,7 +186,7 @@ export function ExecutionHistory({
                 {rows.map((row, i) => {
                   const estado = ESTADOS[row.estado] ?? {
                     label: row.estado,
-                    className: "border-white/10 bg-white/5 text-tk-medium",
+                    className: ESTADO_DESCONOCIDO_CLASS,
                   };
                   const totalAlertas = row.alertas_rojas.length + row.alertas_amarillas.length;
                   return (
