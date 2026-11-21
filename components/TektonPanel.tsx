@@ -1,9 +1,13 @@
+"use client";
+
+import { useState } from "react";
 import type { WorkflowTrigger } from "@/lib/workflows";
 import { ExecutionHistory } from "@/components/ExecutionHistory";
 import { TektonWorkflowCard } from "@/components/TektonWorkflowCard";
 
 // Pestaña de contabilidad: una card por razón social (INC, SAC), cada una con su propio
-// `configured`, y debajo el historial del área leído desde n8n.
+// `configured`, y debajo el historial del área leído desde n8n. Client component (como RhPanel)
+// para refrescar el historial cuando una card dispara o termina una corrida.
 // Tema oscuro a propósito (bg-tk-black, texto blanco/cian): coherente con el <header>
 // (AppShell.tsx) — ver la referencia del sitio real de Tekton.
 export function TektonPanel({
@@ -15,6 +19,9 @@ export function TektonPanel({
   workflows: { workflow: WorkflowTrigger; configured: boolean }[];
   historyConfigured: boolean;
 }) {
+  const [historyKey, setHistoryKey] = useState(0);
+  const refreshHistory = () => setHistoryKey((k) => k + 1);
+
   return (
     <div className="rounded-tk-lg bg-tk-black p-6 font-tk-sans sm:p-8">
       <div className="h-1 w-12 rounded-tk-full bg-tk-secondary" />
@@ -27,11 +34,21 @@ export function TektonPanel({
 
       <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
         {workflows.map(({ workflow, configured }) => (
-          <TektonWorkflowCard key={workflow.id} workflow={workflow} configured={configured} />
+          <TektonWorkflowCard
+            key={workflow.id}
+            workflow={workflow}
+            configured={configured}
+            onStarted={refreshHistory}
+            onFinished={refreshHistory}
+          />
         ))}
       </div>
 
-      <ExecutionHistory area="contabilidad" configured={historyConfigured} />
+      <ExecutionHistory
+        area="contabilidad"
+        configured={historyConfigured}
+        refreshKey={historyKey}
+      />
     </div>
   );
 }
