@@ -231,7 +231,7 @@ export function ExecutionHistory({
                         {totalAlertas === 0 ? (
                           <span className="text-tk-medium">—</span>
                         ) : (
-                          <details>
+                          <details className="max-w-md">
                             <summary className="cursor-pointer whitespace-nowrap text-tk-secondary/80 hover:text-white">
                               {[
                                 row.alertas_rojas.length > 0 &&
@@ -242,7 +242,7 @@ export function ExecutionHistory({
                                 .filter(Boolean)
                                 .join(" · ")}
                             </summary>
-                            <ul className="mt-2 space-y-1 text-xs">
+                            <ul className="mt-2 space-y-1 whitespace-pre-line break-words text-xs">
                               {row.alertas_rojas.map((alerta, j) => (
                                 <li key={`r${j}`} className="text-red-300">
                                   <span className="sr-only">Roja: </span>● {alerta}
