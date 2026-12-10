@@ -274,7 +274,7 @@ export function ExecutionProgress({
               <p className="text-xs font-semibold uppercase tracking-wide text-red-300">
                 Alertas rojas
               </p>
-              <ul className="mt-1 list-disc space-y-1 pl-5 text-red-200">
+              <ul className="mt-1 list-disc space-y-1 whitespace-pre-line break-words pl-5 text-red-200">
                 {execution.alertas_rojas.map((alerta, i) => (
                   <li key={i}>{alerta}</li>
                 ))}
@@ -286,7 +286,7 @@ export function ExecutionProgress({
               <p className="text-xs font-semibold uppercase tracking-wide text-amber-300">
                 Alertas amarillas
               </p>
-              <ul className="mt-1 list-disc space-y-1 pl-5 text-amber-200">
+              <ul className="mt-1 list-disc space-y-1 whitespace-pre-line break-words pl-5 text-amber-200">
                 {execution.alertas_amarillas.map((alerta, i) => (
                   <li key={i}>{alerta}</li>
                 ))}
