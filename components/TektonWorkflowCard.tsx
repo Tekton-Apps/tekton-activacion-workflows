@@ -72,12 +72,12 @@ export function TektonWorkflowCard({
     }
   }
 
-  // Los cuatro estados comparten el mismo cascarón para que todas las cards midan igual en
-  // el grid: `h-full` + `flex-col`, y la zona de acción empujada al fondo con `mt-auto`.
+  // Cada card mide lo que pide su contenido: sin `h-full`, para que cuando una muestra el panel
+  // de progreso (pasos, alertas) la otra no se estire a su altura (el grid usa `items-start`).
   return (
     <article
       className={
-        "flex h-full flex-col overflow-hidden rounded-tk-lg border bg-tk-primary shadow-sm " +
+        "flex flex-col overflow-hidden rounded-tk-lg border bg-tk-primary shadow-sm " +
         (configured
           ? "border-white/10 transition-shadow hover:border-tk-secondary hover:shadow-md"
           : "border-white/10")

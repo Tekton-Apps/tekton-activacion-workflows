@@ -27,7 +27,9 @@ const FATAL_MESSAGES: Record<FatalReason, string> = {
 const TERMINAL_HEADLINES: Record<string, string> = {
   ok: "Terminó sin problemas.",
   ok_con_alertas: "Terminó, con alertas para revisar.",
-  bloqueado: "No se pudo procesar: quedó bloqueado.",
+  // n8n también usa bloqueado (con paso null) cuando no hay nada que procesar; el resumen
+  // del workflow, debajo, explica el motivo.
+  bloqueado: "No se pudo realizar el proceso.",
   error: "La corrida falló.",
   sin_respuesta: "La corrida no respondió a tiempo.",
 };
@@ -172,7 +174,11 @@ export function ExecutionProgress({
         <p
           className={
             "flex items-start gap-2 text-sm leading-snug " +
-            (stopped?.kind === "fatal" ? "text-red-200" : "font-medium text-white")
+            (stopped?.kind === "fatal"
+              ? "text-red-200"
+              : terminal && execution.estado === "bloqueado"
+                ? "font-medium text-red-200"
+                : "font-medium text-white")
           }
         >
           {live && (
