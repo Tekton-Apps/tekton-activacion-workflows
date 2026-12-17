@@ -32,7 +32,7 @@ export function TektonPanel({
         el webhook correspondiente esté configurado.
       </p>
 
-      <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <div className="mt-6 grid grid-cols-1 items-start gap-4 sm:grid-cols-2">
         {workflows.map(({ workflow, configured }) => (
           <TektonWorkflowCard
             key={workflow.id}
